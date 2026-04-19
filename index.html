@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🔥 Генератор нікнеймів</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: white;
+    text-align: center;
+}
+
+header {
+    padding: 20px;
+    font-size: 28px;
+    background: black;
+}
+
+.container {
+    margin-top: 40px;
+}
+
+input, select {
+    padding: 12px;
+    font-size: 16px;
+    border-radius: 10px;
+    border: none;
+    margin: 5px;
+}
+
+button {
+    padding: 12px 20px;
+    font-size: 16px;
+    background: #ff9800;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    margin: 5px;
+}
+
+button:hover {
+    background: #ff5722;
+}
+
+#nickname {
+    margin-top: 25px;
+    font-size: 28px;
+    background: rgba(255,255,255,0.1);
+    padding: 15px;
+    border-radius: 10px;
+    display: inline-block;
+    transition: 0.3s;
+}
+
+.fade {
+    animation: fadeIn 0.4s;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: scale(0.9);}
+    to {opacity: 1; transform: scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<header>🔥 Генератор нікнеймів</header>
+
+<div class="container">
+
+<h2>Створи свій нік 😎</h2>
+
+<input id="nameInput" placeholder="Твоє ім'я">
+
+<br>
+
+<select id="style">
+    <option value="game">🎮 Ігровий</option>
+    <option value="simple">🙂 Простий</option>
+    <option value="funny">😂 Смішний</option>
+</select>
+
+<br>
+
+<button onclick="generate()">🎲 Згенерувати</button>
+<button onclick="copyNick()">📋 Копіювати</button>
+
+<div id="nickname">Тут буде нік</div>
+
+</div>
+
+<script>
+const game1 = ["Dark","Shadow","Toxic","Ghost","Ultra","Fire"];
+const game2 = ["Killer","Sniper","Pro","Legend","Warrior"];
+
+const simple = ["User","Player","Name","Nick"];
+
+const funny = ["Banana","Potato","Cat","Noob","LOL"];
+
+const symbols = ["","_","X","777","999"];
+
+// генерація
+function generate() {
+    let name = document.getElementById("nameInput").value;
+    let style = document.getElementById("style").value;
+
+    let result = "";
+
+    if(style === "game") {
+        result = random(game1) + random(game2) + random(symbols);
+    }
+
+    if(style === "simple") {
+        result = (name || "User") + random(symbols);
+    }
+
+    if(style === "funny") {
+        result = random(funny) + random(symbols);
+    }
+
+    if(name && style === "game") {
+        result = name + random(game2);
+    }
+
+    let nick = document.getElementById("nickname");
+    nick.innerText = result;
+    nick.classList.remove("fade");
+    void nick.offsetWidth;
+    nick.classList.add("fade");
+}
+
+// копіювання
+function copyNick() {
+    let text = document.getElementById("nickname").innerText;
+
+    navigator.clipboard.writeText(text);
+    alert("Скопійовано: " + text);
+}
+
+function random(arr) {
+    return arr[Math.floor(Math.random() * arr.length)];
+}
+</script>
+
+</body>
+</html>
